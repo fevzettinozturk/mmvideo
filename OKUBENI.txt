@@ -1,0 +1,132 @@
+MM Video Aracı - Android sürümü (MM Dev Ekibi, dev.meraklimercek.com.tr/p/ekip.html)
+
+AIDE'DE AÇMAK
+1) Zip'i telefonda bir klasöre çıkar.
+2) AIDE > Open Project > MMVideoAraciAndroid klasörünü seç (içinde app/ klasörü olan).
+3) Çalıştır (▶). Paket adı: com.mmdev.videoaraci  (minSdk 21, targetSdk 29)
+   Android Studio'da da aynı klasör "Open" ile açılır.
+
+KULLANIM
+- Senaryoyu yaz/yapıştır > Sahnelere böl.
+- ⚙ API: Pixabay anahtarını yaz (https://pixabay.com/api/docs/). Openverse anahtarsız çalışır (yalnız foto, İngilizce arama).
+- Görselleri otomatik bul > beğenmediğin sahnede görsele dokun: kaynaklardan ara / galeriden seç.
+- Ses: telefonun Türkçe sesi, kendi sesin (kayıt), ses dosyası ya da sessiz.
+- ▶ ile önizle, 🎬 ile MP4 oluştur. Video Galeri > Movies > MM Video Araci klasörüne kaydolur.
+- Video üretirken ekranı kapatma/uygulamadan çıkma; ekran açık kalır.
+
+TÜRKÇE SES YOKSA
+Ayarlar > Metinden sese > Google > Dil verisini yükle > Türkçe. (Uygulama bunu sana da hatırlatır.)
+
+HATA OLURSA
+Android/data/com.mmdev.videoaraci/files/hata.log dosyasını gönder.
+
+NOT
+Telefonun donanım kodlayıcısı kullanılır (ffmpeg yok), bu yüzden uygulama küçük ve hızlıdır.
+
+SÜRÜM 1.1 DEĞİŞİKLİKLERİ
+- Video klipler artık kare kare gerçekten oynuyor (kendi MediaCodec video çözücümüz); önizleme ve MP4'te aynı.
+- Butonlara dalga efekti + hafif titreşim.
+- Sesler akılda kalır isim aldı (Ahmet, Emel...); ✎ ile istediğin adı verebilirsin.
+- Otomatik arama kelimesi akıllandı (fiil ve dolgu kelimeleri eleniyor).
+- Not: Eski sürümün üstüne kurarsan projen ve ayarların korunur.
+
+SÜRÜM 1.2 DEĞİŞİKLİKLERİ
+- İleri/geri sararken çökme düzeltmesi: çubuğu sürüklerken yalnız görüntü gösterilir, bırakınca ses bir kez başlar.
+- Uzağa sarmada video, tüm klibi baştan çözmek yerine en yakın anahtar kareye atlar (daha hızlı).
+- Önizleme yazılım katmanında çizilir, çizim hatası uygulamayı kapatmaz.
+- Çökme olursa nedeni hata.log dosyasına yazılır (Android/data/com.mmdev.videoaraci/files/hata.log).
+
+SÜRÜM 1.3 DEĞİŞİKLİKLERİ
+- Önizleme karesi artık ARKA PLANDA çizilir; sararken ana ekran kilitlenmez ("uygulama hata verdi" penceresinin asıl sebebi buydu).
+- Sarma sırasında yalnız en son istenen kare çizilir (video çözme birikmez).
+- Ses çalar, yazan iş parçacığı bitmeden serbest bırakılmaz (nadir çökmeleri önler).
+
+SÜRÜM 1.4 DEĞİŞİKLİKLERİ
+- Bir sahneye BİRDEN FAZLA görsel/video eklenir (＋ Ekle). Her klibin altındaki kutuya süre (sn) yazılır; boş = otomatik (kalan süre eşit bölünür).
+  Klip süreleri seslendirmeden uzunsa sahne uzar. Klibe dokun: kaynaktan/galeriden değiştir, öne/arkaya al, çerçeveyi sıfırla, sil.
+- ÖNİZLEMEDE DÜZENLEME ("✎ Önizlemede düzenle"): sahne kartındaki ✎ ya da zaman çubuğuyla sahneyi seç.
+  Parmakla yazı/ikonu sürükle, iki parmakla büyüt-küçült; boşluğu sürüklersen görsel kayar, iki parmakla yakınlaşır.
+  Düğmeler: ＋ Yazı, ＋ İkon (30 emoji), Yazıyı değiştir, Renk, Sil, ◀ ▲ ▼ ▶ (ince kaydırma), ＋ － (büyüt/küçült), Sıfırla.
+- Sahne kartında ⧉ = sahneyi çoğalt.
+- SES: ad artık cinsiyete göre (kadın sese kadın adı). Yanlışsa ✎ ile ad ve cinsiyeti düzelt, "Bu sesi dinle" ile kulağınla anla.
+  En kaliteli sesler listenin başında (★). Yeni: ★ Edge nöral sesleri (Emel, Ahmet, Jenny, Guy...) - masaüstü sürümdekiyle aynı aile, İNTERNET ister.
+  Yeni: "Ses motoru" seçimi (telefonda başka ses motoru kuruluysa seçilir).
+- API ayarları: anahtarı olmayan kaynaklarda (Openverse) "Anahtar gerekmez" yazar; düğme yalnız siteyi açar.
+- Eski projeler (v1.3) otomatik uyumlu: tek görsel, ilk klip olur.
+
+EDGE SESİ NOTU
+Edge sesleri Microsoft'un çevrimiçi hizmetinden gelir; internet şart. Bağlanamazsa uygulama hata mesajı verir, telefon sesi etkilenmez.
+Hizmet protokolünü değiştirirse Edge sesleri çalışmayabilir; o durumda telefon sesleri kullanılır.
+
+SÜRÜM 1.5 DEĞİŞİKLİKLERİ
+- ÜST ŞERİT: Ses işleme / indirme / video hazırlama sırasında ekranın en üstünde sabit bir şerit çıkar:
+  "Sesler işleniyor: sahne 3/8 %37 (12 sn)  Lütfen bekle..." + İptal düğmesi. Bitince yeşil "hazır", hata olursa KIRMIZI şerit ve nedeni
+  ("Tamam"a basana kadar kalır). Eskiden durum yazısı sayfanın altında kaldığı için "takıldı mı?" diye anlaşılmıyordu.
+- Ses seçince o sesten otomatik kısa örnek çalar (Edge sesi internetsizse hatayı hemen görürsün).
+- "🔊 Sesleri hazırla" düğmesi: seslendirmeyi önceden işler, sonra ▶ anında başlar.
+- Zaman aşımları kısaldı ve iptal edilebilir; Edge sesi geçici hatada bir kez daha dener.
+- MÜZİK: "🎵 Ücretsiz müzik ara" (Openverse kataloğu, anahtarsız, CC lisanslı): ara, ▶ dinle, Seç. Hazır etiketler: Sakin, Epik, Neşeli, Piyano, Lo-fi...
+  Seçilen parçanın kaynağı "Kaynakları kopyala"ya otomatik yazılır. "▶ Dinle" ile seçili müziği çalar. "Pixabay Müzik ↗" siteyi açar
+  (indirip 'Telefondan seç' ile ekle; kaynak göstermek gerekmez).
+- "Konuşurken müziği kıs" (varsayılan açık): sen konuşurken müzik alçalır, susunca yükselir.
+
+SÜRÜM 1.6 DEĞİŞİKLİKLERİ
+- Müzik araması artık 3 kaynaklı: Openverse, Internet Archive, Wikimedia Commons (hepsi anahtarsız). Biri hata verirse (örn. HTTP 401)
+  otomatik diğerine geçer. Her parçada birden fazla adres denenir; giriş isteyen (401/403) adresler atlanır.
+  Ticari kullanıma kapalı (NC) lisanslar elenir.
+- Alt imza linki düzeltildi: dev.meraklimercek.com.tr/p/ekip.html
+
+SÜRÜM 1.7
+- Uygulama çökerse, bir sonraki açılışta "Uygulama daha önce kapandı" penceresi kaydı gösterir: Paylaş / Kopyala.
+- En altta "Hata kaydını paylaş" düğmesi (hata.log'u mesaj olarak gönderir).
+
+SÜRÜM 1.8
+- Müzik arama açılırken çalan önizleme/ses otomatik durur (iki oynatıcı aynı anda çalışmaz).
+
+SÜRÜM 1.9
+- Galeri aramasında bir sonuca UZUN BASARSAN, o içeriğin etiketleriyle "benzer" arama yapılır (Pixabay'deki "benzer içerikler" gibi).
+  Etiketler Pixabay/Unsplash/Openverse'te hazır gelir; Pexels'te fotoğraf açıklamasından alınır.
+- Sabit giriş / çıkış klibi: "5) Sahneler" bölümünün üstünde. Bir foto ya da video seç (kanal reklamı gibi), her projeye
+  otomatik başa/sona eklenir. Kutuyu kapatırsan eklenmez, "Kaldır" ile silinir. Videonun sesi de gelir. Foto süresi ayarlanır.
+  Klip, sahne listesinde 🔒 işaretli normal bir sahnedir; istersen üstüne yazı/ikon koyabilir ya da silebilirsin.
+- Edge sesi: Microsoft servis adresini değiştirdi. Yeni adres önce denenir, olmazsa eskisi; 403 ve "Connection reset"
+  için anlaşılır uyarılar eklendi. Microsoft kuralları yine değişirse Edge sesi çalışmayabilir; telefon sesleri her zaman çalışır.
+
+SÜRÜM 2.0
+- Giriş klibi satırında "2. sırada göster" seçeneği: 1. sahne önce gelir, giriş klibi ondan sonra. Yenilemede konum bozulmaz.
+
+SÜRÜM 2.1
+- Akıllı arama kelimesi: Türkçe ekler atılır (atların -> at, ormanların -> orman), sıfat/dolgu yerine isim öne çıkar,
+  "hikaye, konu, olay" gibi genel kelimeler geri plana atılır. İki kelimeyle sonuç yoksa kelimeler tek tek denenir.
+  Otomatik eklemede sonuçlar, etiketleri aranan kelimeye uyanlar öne gelecek biçimde sıralanır.
+- Metne [köşeli parantez] yazarsan o sahnenin arama kelimesi odur ve seslendirilmez/altyazıya girmez.
+  Örnek: "Akşam olunca [gün batımı deniz] sahile indik." (Sahnelere böl sırasında çalışır.)
+- "🖼 Kapak karesini kaydet": ▶ ile önizlemeyi hazırla, durdurup istediğin kareye gel, bas. Kare, dışa aktarma boyutunda
+  JPG olarak Galeri > Resimler > MM Video Araci klasörüne kaydolur.
+- "📝 Açıklama + etiket": metinden başlık, açıklama, #etiketler ve kaynak/lisans kredileri hazırlar. Düzenle, kopyala ya da paylaş.
+
+SÜRÜM 2.2
+- Düzeltme: sabit giriş/çıkış klibinin süre kutusu, yazınca hemen (yazmayı bırakınca ~1 sn sonra) uygulanır. Eskiden başka yere dokununca kaydolması gerekiyordu, bu yüzden değişmiyordu.
+- Sabit video klibi: süre kutusuna videonun uzunluğundan KÜÇÜK bir değer yazarsan video o kadar kırpılır (kırpılınca sesi kapanır). Dokunmazsan video tam uzunlukta ve sesli gelir. Foto için süre aynen uygulanır.
+
+SÜRÜM 2.3
+- Hakkında (ℹ): sürüm, 🙏 Teşekkür et / yorum yap, 🐞 Sorun bildir (cihaz bilgisi + hata kaydı kopyalanır), kılavuz ve ekip sayfası.
+  Yorum alanı: dev.meraklimercek.com.tr/2026/11/mm-video-olusturma-ve-seslendirme.html (uygulama içinde açılır, "Tarayıcıda aç" da var).
+- Kullanım kılavuzu (📖): uygulama içinde, ayrıca MM_Video_Araci_Kilavuz.html (bloga yapıştırılabilir).
+- Senaryo etiketleri: [ara] 1 sn, [ara3] 3 sn, [ara1,5] 1,5 sn sessizlik; [soru] sonraki cümleyi soru olarak okutur;
+  [görsel kelime] aranacak görsel. Senaryo kutusunun üstünde ekleme düğmeleri var. Altyazıda etiketler görünmez, altyazı duraklamalara uyar.
+
+SÜRÜM 2.4
+- Senaryo kutusu düğmeleri yenilendi: ⏱ Ara (süre kutusu + hazır süreler), 🖼 Görsel (kelime kutusu, seçili kelimeyi alır),
+  ❓ Soru, ❗ Ünlem ([ünlem]: cümle ünlemle okunur), 🧹 Etiketleri sil. Etiket imlecin olduğu yere eklenir.
+- Kılavuz (uygulama içi + HTML) güncellendi.
+
+SÜRÜM 2.5
+- Diller: Türkçe, İngilizce, Arapça, Almanca, İspanyolca (Edge sesleri kadın+erkek, arama dili, durak kelimeler, Arapça "؟" cümle ayırma).
+  Arapçada görsel siteleri Arapça aramayı desteklemez: [görsel sunset sea] gibi İngilizce kelime yaz.
+- Koyu / açık / sistem teması (Ayarlar > Tema). Seçince ekran yenilenir, proje korunur.
+- "MM VİDEO / MM Dev Ekibi" açılış ekranı (dokununca geçilir).
+- Hakkında: ☕ Bana bir kahve ısmarla (banabicoffee.com/@mmdev).
+- Hiç görsel API anahtarı yoksa ⚙ API düğmesi kırmızı yanıp söner ve açılışta uyarı penceresi çıkar.
+- Kılavuz genişledi: API anahtarı alma bağlantıları, dil/tema, blog sayfası (videolu anlatım) butonu.
+- targetSdk 34 (Android'in "eski sürüm" uyarısı için). QUERY_ALL_PACKAGES izni, ses motorlarını listelemek içindir.

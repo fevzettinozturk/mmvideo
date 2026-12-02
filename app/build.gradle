@@ -1,0 +1,18 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 34
+    defaultConfig {
+        applicationId "com.mmdev.videoaraci"
+        minSdkVersion 21
+        targetSdkVersion 34
+        versionCode 16
+        versionName "2.5"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes { release { minifyEnabled false } }
+}
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
